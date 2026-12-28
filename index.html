@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="CAREERPOINT24 - Find private jobs, explore career opportunities and apply easily.">
+<title>CAREERPOINT24 | Private Job Updates</title>
+<style>
+:root{--navy:#10254b;--blue:#1769e0;--sky:#eaf2ff;--ink:#17243b;--muted:#66748a;--line:#e5eaf2;--bg:#f6f8fc}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.logo{font-size:22px;font-weight:900;letter-spacing:.3px;color:var(--navy)}.logo span{color:var(--blue)}
+.nav a{color:var(--navy);text-decoration:none;font-weight:700;margin-left:18px;font-size:14px}
+.hero{background:linear-gradient(120deg,#10254b,#1769e0);color:white;padding:62px 22px 70px}
+.hero-inner{max-width:1120px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#cfe0ff}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0;max-width:700px}
+.hero p{color:#e0eaff;max-width:620px;font-size:17px}
+.search{margin-top:25px;background:white;border-radius:14px;padding:10px;display:flex;gap:8px;max-width:700px;box-shadow:0 12px 32px #061b4533}
+.search input{flex:1;min-width:0;border:0;padding:12px;font-size:15px;outline:0}
+button,.btn{border:0;border-radius:10px;background:var(--blue);color:white;font-weight:800;padding:13px 19px;cursor:pointer;text-decoration:none;display:inline-block}
+main{max-width:1120px;margin:36px auto;padding:0 22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}
+h2{margin:0;color:var(--navy);font-size:26px}.sub{color:var(--muted);margin:5px 0 0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #10254b08}
+.tag{display:inline-block;background:var(--sky);color:#1756ad;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800}
+.card h3{margin:13px 0 4px;color:var(--navy);font-size:19px}.company{color:var(--muted);font-size:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0;color:#526078;font-size:13px}
+.meta span{background:#f4f6fa;padding:6px 9px;border-radius:7px}
+.card .btn{width:100%;text-align:center;margin-top:6px}
+.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)}
+.info{margin-top:34px;background:white;border:1px solid var(--line);border-radius:16px;padding:25px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
+.info h2{font-size:22px}.info p{color:var(--muted)}
+footer{margin-top:48px;background:#0d1d39;color:#d9e4f7;padding:28px 22px}
+.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
+.small{font-size:12px;color:#aebdd6}
+@media(max-width:760px){.grid{grid-template-columns:1fr}.info{grid-template-columns:1fr}.nav a{margin-left:8px}.nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end}.search{flex-direction:column}.search button{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <div class="logo">CAREERPOINT<span>24</span></div>
+  <div class="nav-links"><a href="#jobs">Latest Jobs</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+</div></header>
+<section class="hero"><div class="hero-inner">
+  <div class="eyebrow">YOUR CAREER. YOUR NEXT OPPORTUNITY.</div>
+  <h1>Find the right private job. Build your future.</h1>
+  <p>Explore private-sector job updates, check eligibility and connect with our recruitment team to apply.</p>
+  <div class="search"><input id="searchInput" type="search" placeholder="Search job title, company or location..." aria-label="Search jobs"><button onclick="filterJobs()">Search Jobs</button></div>
+</div></section>
+<main>
+  <section id="jobs">
+    <div class="section-head"><div><h2>Latest Private Jobs</h2><p class="sub">Fresh opportunities shared by CAREERPOINT24.</p></div></div>
+    <div class="grid" id="jobGrid">
+      <div class="card empty">New vacancies will be published here soon. Please check back for the latest updates.</div>
+    </div>
+  </section>
+  <section class="info" id="about">
+    <div><h2>About CAREERPOINT24</h2><p>CAREERPOINT24 helps job seekers discover private-sector opportunities and connect with recruitment support. Review each vacancy's eligibility, salary, location and terms before applying.</p></div>
+    <div id="contact"><h2>Need help applying?</h2><p>Share your updated resume with our recruitment team on WhatsApp.</p><a class="btn" href="https://wa.me/919252125911?text=Hello%20CAREERPOINT24%2C%20I%20want%20to%20share%20my%20resume%20for%20job%20opportunities." target="_blank" rel="noopener">Send Resume on WhatsApp</a><p class="small">WhatsApp: +91 92521 25911</p></div>
+  </section>
+</main>
+<footer><div class="foot"><div><strong>CAREERPOINT24</strong><div class="small">Private Job Updates & Recruitment Support</div></div><div class="small">Please verify job details before sharing documents or accepting an offer.<br>© <span id="year"></span> CAREERPOINT24</div></div></footer>
+<script>
+document.getElementById('year').textContent = new Date().getFullYear();
+function filterJobs(){
+ const q=document.getElementById('searchInput').value.trim().toLowerCase();
+ const cards=[...document.querySelectorAll('.job-card')];
+ let shown=0;
+ cards.forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.style.display=match?'block':'none';if(match)shown++;});
+ const empty=document.getElementById('noResults');
+ if(empty) empty.remove();
+ if(cards.length && shown===0){const msg=document.createElement('div');msg.id='noResults';msg.className='card empty';msg.textContent='No matching jobs found. Try another keyword.';document.getElementById('jobGrid').appendChild(msg);}
+}
+document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')filterJobs();});
+</script>
+</body></html>
