@@ -27,7 +27,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const SHEET_ID='1KrxurTkxkeu9-uOVjxW47keJ40xc1E6bdnvd37X8zjE';
-const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&sheet=Sheet1';
+const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&headers=1&sheet=Sheet1';
 const grid=document.getElementById('jobGrid'),status=document.getElementById('loadStatus'),search=document.getElementById('searchInput');
 let jobs=[],activeFilter='all';
 function clean(v){return String(v??'').trim()}
@@ -53,10 +53,10 @@ function parseSheet(raw){
  const start=raw.indexOf('{'),end=raw.lastIndexOf('}');
  if(start<0||end<start)throw new Error('Invalid sheet response');
  const data=JSON.parse(raw.slice(start,end+1));
- const table=data.table,cols=table.cols.map(c=>clean(c.label).toLowerCase());
- const ix=(name)=>cols.indexOf(name);
+ const table=data.table,cols=table.cols.map(c=>clean(c.label||c.id).toLowerCase().replace(/[^a-z0-9]/g,''));
+ const ix=(name)=>cols.indexOf(name.toLowerCase().replace(/[^a-z0-9]/g,''));
  const cell=(row,name)=>{const i=ix(name);if(i<0)return '';const c=row.c[i];return c?(c.f??c.v??''):''};
- jobs=table.rows.map(r=>({id:cell(r,'job id'),company:cell(r,'company name'),position:cell(r,'job-position'),qualification:cell(r,'qualification'),salary:cell(r,'salary'),location:cell(r,'job location'),experience:cell(r,'experience'),apply:cell(r,'apply link'),lastDate:cell(r,'last date')})).filter(j=>j.company||j.position);
+ jobs=table.rows.map(r=>({id:cell(r,'Job ID'),company:cell(r,'Company Name'),position:cell(r,'Job Position'),qualification:cell(r,'Qualification'),salary:cell(r,'Salary'),location:cell(r,'Job Location'),experience:cell(r,'Experience'),apply:cell(r,'Apply Link'),lastDate:cell(r,'Last Date')})).filter(j=>j.company||j.position);
  status.textContent=jobs.length?jobs.length+' vacancy/vacancies loaded from the job sheet.':'Sheet connected. Add job details below the header row to publish vacancies.';
  render();
 }
