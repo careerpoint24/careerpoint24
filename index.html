@@ -1,78 +1,79 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="CAREERPOINT24 - Find private jobs, explore career opportunities and apply easily.">
-<title>CAREERPOINT24 | Private Job Updates</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10264d">
+<meta name="description" content="CAREERPOINT24 - discover private job opportunities, check eligibility and apply through our recruitment team.">
+<title>CAREERPOINT24 | Private Jobs & Career Updates</title>
 <style>
-:root{--navy:#10254b;--blue:#1769e0;--sky:#eaf2ff;--ink:#17243b;--muted:#66748a;--line:#e5eaf2;--bg:#f6f8fc}
-*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--bg);line-height:1.5}
-header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
-.nav{max-width:1120px;margin:auto;padding:15px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.logo{font-size:22px;font-weight:900;letter-spacing:.3px;color:var(--navy)}.logo span{color:var(--blue)}
-.nav a{color:var(--navy);text-decoration:none;font-weight:700;margin-left:18px;font-size:14px}
-.hero{background:linear-gradient(120deg,#10254b,#1769e0);color:white;padding:62px 22px 70px}
-.hero-inner{max-width:1120px;margin:auto}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:800;color:#cfe0ff}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:12px 0;max-width:700px}
-.hero p{color:#e0eaff;max-width:620px;font-size:17px}
-.search{margin-top:25px;background:white;border-radius:14px;padding:10px;display:flex;gap:8px;max-width:700px;box-shadow:0 12px 32px #061b4533}
-.search input{flex:1;min-width:0;border:0;padding:12px;font-size:15px;outline:0}
-button,.btn{border:0;border-radius:10px;background:var(--blue);color:white;font-weight:800;padding:13px 19px;cursor:pointer;text-decoration:none;display:inline-block}
-main{max-width:1120px;margin:36px auto;padding:0 22px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}
-h2{margin:0;color:var(--navy);font-size:26px}.sub{color:var(--muted);margin:5px 0 0}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 5px 18px #10254b08}
-.tag{display:inline-block;background:var(--sky);color:#1756ad;border-radius:20px;padding:5px 10px;font-size:11px;font-weight:800}
-.card h3{margin:13px 0 4px;color:var(--navy);font-size:19px}.company{color:var(--muted);font-size:14px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0;color:#526078;font-size:13px}
-.meta span{background:#f4f6fa;padding:6px 9px;border-radius:7px}
-.card .btn{width:100%;text-align:center;margin-top:6px}
-.empty{grid-column:1/-1;text-align:center;padding:30px;color:var(--muted)}
-.info{margin-top:34px;background:white;border:1px solid var(--line);border-radius:16px;padding:25px;display:grid;grid-template-columns:1.4fr 1fr;gap:20px}
-.info h2{font-size:22px}.info p{color:var(--muted)}
-footer{margin-top:48px;background:#0d1d39;color:#d9e4f7;padding:28px 22px}
-.foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{color:white}
-.small{font-size:12px;color:#aebdd6}
-@media(max-width:760px){.grid{grid-template-columns:1fr}.info{grid-template-columns:1fr}.nav a{margin-left:8px}.nav-links{display:flex;flex-wrap:wrap;justify-content:flex-end}.search{flex-direction:column}.search button{width:100%}}
+:root{--navy:#10264d;--blue:#1769e0;--cyan:#21b7d5;--ink:#18243a;--muted:#66748a;--line:#e4eaf2;--bg:#f5f8fc;--white:#fff;--green:#168653}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+a{color:inherit}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.brand{font-size:23px;font-weight:900;letter-spacing:-.8px;color:var(--navy);text-decoration:none}.brand span{color:var(--blue)}
+.navlinks{display:flex;align-items:center;gap:25px}.navlinks a{text-decoration:none;color:#35445e;font-size:14px;font-weight:700}.navlinks .navbtn{background:var(--blue);color:#fff;padding:10px 16px;border-radius:9px}
+.hero{background:radial-gradient(circle at 85% 15%,#3989ee 0,transparent 28%),linear-gradient(120deg,#0c1e3c,#174c9b 65%,#1769e0);color:#fff;padding:68px 0 76px;overflow:hidden}
+.eyebrow{font-size:12px;font-weight:850;letter-spacing:2px;color:#bcd8ff}
+h1{font-size:clamp(34px,5.5vw,58px);line-height:1.07;letter-spacing:-1.8px;max-width:720px;margin:14px 0}
+.hero p{font-size:17px;color:#e0ebff;max-width:630px;margin:0}
+.searchbox{margin-top:28px;background:#fff;padding:8px;border-radius:13px;display:flex;gap:8px;max-width:720px;box-shadow:0 15px 40px #071a3d55}
+.searchbox input{border:0;outline:0;min-width:0;flex:1;padding:12px 14px;font-size:15px;color:var(--ink)}
+button,.btn{border:0;cursor:pointer;border-radius:9px;background:var(--blue);color:white;font-weight:800;padding:12px 18px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.stats{display:flex;gap:28px;flex-wrap:wrap;margin-top:27px;color:#dce9ff;font-size:13px}.stats b{color:#fff;font-size:16px;display:block}
+main{padding:42px 0 55px}.sectiontop{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}
+h2{font-size:27px;letter-spacing:-.6px;color:var(--navy);margin:0}.muted{color:var(--muted);margin:5px 0 0}
+.pill{display:inline-flex;padding:6px 11px;border-radius:30px;background:#eaf2ff;color:#1756ad;font-size:12px;font-weight:800}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:18px 0 20px}.filter{background:#fff;color:#42516b;border:1px solid var(--line);padding:8px 13px;border-radius:30px;font-size:13px}.filter.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.job{background:#fff;border:1px solid var(--line);border-radius:15px;padding:19px;box-shadow:0 6px 20px #10254b08}
+.job h3{color:var(--navy);font-size:19px;margin:12px 0 3px}.company{font-size:14px;color:var(--muted)}
+.jobmeta{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0;color:#4f5e75;font-size:12px}.jobmeta span{background:#f2f5fa;padding:6px 9px;border-radius:7px}
+.job .btn{width:100%;margin-top:4px}.empty{grid-column:1/-1;text-align:center;padding:36px 22px;background:#fff;border:1px dashed #cbd6e5;border-radius:15px;color:var(--muted)}
+.empty strong{display:block;color:var(--navy);font-size:18px;margin-bottom:5px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:34px}
+.feature{background:#fff;border:1px solid var(--line);border-radius:14px;padding:19px}.feature .ico{font-size:23px}.feature h3{margin:8px 0 4px;color:var(--navy);font-size:16px}.feature p{margin:0;color:var(--muted);font-size:13px}
+.about{margin-top:35px;background:#fff;border:1px solid var(--line);border-radius:17px;padding:27px;display:grid;grid-template-columns:1.25fr 1fr;gap:26px}
+.about p{color:var(--muted)}.contactbox{background:#f3f7ff;border-radius:13px;padding:20px}.contactbox h3{color:var(--navy);margin:0}
+footer{background:#0b1b36;color:#d5e1f5;padding:28px 0}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.foot strong{font-size:18px;color:white}.small{font-size:12px;color:#aabbd5}
+@media(max-width:760px){.nav{min-height:64px}.navlinks{gap:12px}.navlinks a{font-size:12px}.navlinks a:nth-child(2){display:none}.navlinks .navbtn{padding:9px 11px}.hero{padding:52px 0 58px}.grid,.features{grid-template-columns:1fr}.about{grid-template-columns:1fr}.sectiontop{align-items:start;flex-direction:column}.searchbox{flex-direction:column}.searchbox button{width:100%}}
 </style>
 </head>
 <body>
-<header><div class="nav">
-  <div class="logo">CAREERPOINT<span>24</span></div>
-  <div class="nav-links"><a href="#jobs">Latest Jobs</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+<header><div class="wrap nav">
+<a class="brand" href="#">CAREERPOINT<span>24</span></a>
+<nav class="navlinks" aria-label="Main navigation"><a href="#jobs">Latest Jobs</a><a href="#about">About Us</a><a class="navbtn" href="#contact">Contact HR</a></nav>
 </div></header>
-<section class="hero"><div class="hero-inner">
-  <div class="eyebrow">YOUR CAREER. YOUR NEXT OPPORTUNITY.</div>
-  <h1>Find the right private job. Build your future.</h1>
-  <p>Explore private-sector job updates, check eligibility and connect with our recruitment team to apply.</p>
-  <div class="search"><input id="searchInput" type="search" placeholder="Search job title, company or location..." aria-label="Search jobs"><button onclick="filterJobs()">Search Jobs</button></div>
+<section class="hero"><div class="wrap">
+<div class="eyebrow">PRIVATE JOBS • CAREER OPPORTUNITIES</div>
+<h1>Your next career opportunity starts here.</h1>
+<p>Explore private-sector job updates, review eligibility and connect with the recruitment team to apply.</p>
+<div class="searchbox"><input id="searchInput" type="search" placeholder="Search job title, company or location…" aria-label="Search jobs"><button id="searchBtn" type="button">Search Jobs</button></div>
+<div class="stats"><div><b>Private Jobs</b>Job updates</div><div><b>Easy Apply</b>WhatsApp support</div><div><b>CAREERPOINT24</b>Your career partner</div></div>
 </div></section>
-<main>
-  <section id="jobs">
-    <div class="section-head"><div><h2>Latest Private Jobs</h2><p class="sub">Fresh opportunities shared by CAREERPOINT24.</p></div></div>
-    <div class="grid" id="jobGrid">
-      <div class="card empty">New vacancies will be published here soon. Please check back for the latest updates.</div>
-    </div>
-  </section>
-  <section class="info" id="about">
-    <div><h2>About CAREERPOINT24</h2><p>CAREERPOINT24 helps job seekers discover private-sector opportunities and connect with recruitment support. Review each vacancy's eligibility, salary, location and terms before applying.</p></div>
-    <div id="contact"><h2>Need help applying?</h2><p>Share your updated resume with our recruitment team on WhatsApp.</p><a class="btn" href="https://wa.me/919252125911?text=Hello%20CAREERPOINT24%2C%20I%20want%20to%20share%20my%20resume%20for%20job%20opportunities." target="_blank" rel="noopener">Send Resume on WhatsApp</a><p class="small">WhatsApp: +91 92521 25911</p></div>
-  </section>
+<main class="wrap">
+<section id="jobs">
+<div class="sectiontop"><div><span class="pill">JOB UPDATES</span><h2 style="margin-top:8px">Latest Private Jobs</h2><p class="muted">Search opportunities and apply directly with our recruitment team.</p></div></div>
+<div class="filters"><button class="filter active" data-filter="all">All Jobs</button><button class="filter" data-filter="fresher">Fresher</button><button class="filter" data-filter="experienced">Experienced</button><button class="filter" data-filter="manufacturing">Manufacturing</button></div>
+<div class="grid" id="jobGrid"><div class="empty"><strong>New vacancies are coming soon.</strong>Our team is preparing the latest private job updates. Please check again soon or send your resume to receive suitable opportunities.</div></div>
+</section>
+<section class="features" aria-label="Website services">
+<div class="feature"><div class="ico">🔎</div><h3>Explore Opportunities</h3><p>Find private-sector openings and review job requirements before applying.</p></div>
+<div class="feature"><div class="ico">📄</div><h3>Share Your Resume</h3><p>Send your updated resume to the recruitment team for suitable openings.</p></div>
+<div class="feature"><div class="ico">🤝</div><h3>Recruitment Support</h3><p>Get help connecting with the team about job details and application steps.</p></div>
+</section>
+<section class="about" id="about">
+<div><h2>About CAREERPOINT24</h2><p>CAREERPOINT24 shares private job opportunities and recruitment updates to help candidates discover their next career move. Candidates should verify the employer, salary, location, eligibility and terms before accepting any offer.</p><p class="small" style="color:#66748a">CAREERPOINT24 does not guarantee selection or employment. Never pay money to anyone promising a job without independently verifying the offer.</p></div>
+<div class="contactbox" id="contact"><h3>Looking for a job?</h3><p class="muted">Send your updated resume to our recruitment team on WhatsApp.</p><a class="btn" href="https://wa.me/919252125911?text=Hello%20CAREERPOINT24%2C%20I%20am%20looking%20for%20a%20private%20job.%20Please%20find%20my%20resume." target="_blank" rel="noopener">Send Resume on WhatsApp</a><p class="small" style="color:#66748a;margin-bottom:0">WhatsApp: +91 92521 25911</p></div>
+</section>
 </main>
-<footer><div class="foot"><div><strong>CAREERPOINT24</strong><div class="small">Private Job Updates & Recruitment Support</div></div><div class="small">Please verify job details before sharing documents or accepting an offer.<br>© <span id="year"></span> CAREERPOINT24</div></div></footer>
+<footer><div class="wrap foot"><div><strong>CAREERPOINT24</strong><div class="small">Private Jobs & Career Updates</div></div><div class="small">Verify vacancy details before sharing documents or accepting an offer.<br>© <span id="year"></span> CAREERPOINT24. All rights reserved.</div></div></footer>
 <script>
-document.getElementById('year').textContent = new Date().getFullYear();
-function filterJobs(){
- const q=document.getElementById('searchInput').value.trim().toLowerCase();
- const cards=[...document.querySelectorAll('.job-card')];
- let shown=0;
- cards.forEach(card=>{const match=card.innerText.toLowerCase().includes(q);card.style.display=match?'block':'none';if(match)shown++;});
- const empty=document.getElementById('noResults');
- if(empty) empty.remove();
- if(cards.length && shown===0){const msg=document.createElement('div');msg.id='noResults';msg.className='card empty';msg.textContent='No matching jobs found. Try another keyword.';document.getElementById('jobGrid').appendChild(msg);}
-}
-document.getElementById('searchInput').addEventListener('keydown',e=>{if(e.key==='Enter')filterJobs();});
+document.getElementById('year').textContent=new Date().getFullYear();
+const search=document.getElementById('searchInput');
+document.getElementById('searchBtn').addEventListener('click',()=>{const q=search.value.trim();if(q)document.getElementById('jobs').scrollIntoView({behavior:'smooth'});});
+search.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('searchBtn').click();});
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.filter').forEach(x=>x.classList.remove('active'));b.classList.add('active');}));
 </script>
 </body></html>
