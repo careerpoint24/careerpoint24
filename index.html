@@ -44,7 +44,7 @@ function render(){
  status.textContent=visible.length+' of '+jobs.length+' vacancies shown.';
  if(!visible.length){showEmpty('No matching jobs found.','Try another search or select All Jobs.');return}
  grid.innerHTML=visible.map(j=>{
-  const apply=j.apply&&/^https?:\/\//i.test(j.apply)?j.apply:'https://wa.me/919252125911?text='+encodeURIComponent('Hello CAREERPOINT24, I want to apply for '+j.position+' at '+j.company+'.');
+  const apply='https://wa.me/919252125911?text='+encodeURIComponent('Hello CAREERPOINT24, I want to apply for '+j.position+' at '+j.company+'. Please share the application process.');
   return '<article class="job"><span class="pill">'+escapeHtml(j.id||'JOB OPENING')+'</span><h3>'+escapeHtml(j.position||'Open Position')+'</h3><div class="company">'+escapeHtml(j.company||'Company details available on request')+'</div><div class="jobmeta">'+[j.qualification&&'Qualification: '+j.qualification,j.salary&&'Salary: '+j.salary,j.location&&'Location: '+j.location,j.experience&&'Experience: '+j.experience,j.lastDate&&'Last date: '+j.lastDate].filter(Boolean).map(x=>'<span>'+escapeHtml(x)+'</span>').join('')+'</div><a class="btn" href="'+escapeAttr(apply)+'" target="_blank" rel="noopener">Apply Now</a></article>';
  }).join('');
 }
