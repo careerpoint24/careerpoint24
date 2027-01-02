@@ -26,8 +26,7 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 <footer><div class="wrap foot"><div><strong>CAREERPOINT24</strong><div class="small">Private Jobs & Career Updates</div></div><div class="small">Verify vacancy details before sharing documents or accepting an offer.<br>© <span id="year"></span> CAREERPOINT24. All rights reserved.</div></div></footer>
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
-const SHEET_ID='1KrxurTkxkeu9-uOVjxW47keJ40xc1E6bdnvd37X8zjE';
-const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&headers=1&sheet=Sheet1';
+const JOBS_API='https://careerpoint24.floot.app/_api/public/jobs';
 const grid=document.getElementById('jobGrid'),status=document.getElementById('loadStatus'),search=document.getElementById('searchInput');
 let jobs=[],activeFilter='all';
 function clean(v){return String(v??'').trim()}
@@ -50,20 +49,22 @@ function render(){
 }
 function escapeHtml(s){return clean(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function escapeAttr(s){return escapeHtml(s)}
-function parseSheet(raw){
- const start=raw.indexOf('{'),end=raw.lastIndexOf('}');
- if(start<0||end<start)throw new Error('Invalid sheet response');
- const data=JSON.parse(raw.slice(start,end+1));
- const table=data.table,cols=table.cols.map(c=>clean(c.label||c.id).toLowerCase().replace(/[^a-z0-9]/g,''));
- const ix=(name)=>cols.indexOf(name.toLowerCase().replace(/[^a-z0-9]/g,''));
- const cell=(row,name)=>{const i=ix(name);if(i<0)return '';const c=row.c[i];return c?(c.f??c.v??''):''};
- jobs=table.rows.map(r=>({id:cell(r,'Job ID'),company:cell(r,'Company Name'),position:cell(r,'Job Position'),qualification:cell(r,'Qualification'),salary:cell(r,'Salary'),location:cell(r,'Job Location'),experience:cell(r,'Experience'),apply:cell(r,'Apply Link'),lastDate:cell(r,'Last Date')})).filter(j=>j.company||j.position);
- status.textContent=jobs.length?jobs.length+' vacancy/vacancies loaded from the job sheet.':'Sheet connected. Add job details below the header row to publish vacancies.';
+function parseJobs(data){
+ if(!data||!Array.isArray(data.jobs))throw new Error('Invalid jobs response');
+ jobs=data.jobs.map(j=>({id:j.jobId||'',company:j.companyName||'',position:j.jobPosition||'',qualification:j.qualification||'',salary:j.salary||'',location:j.jobLocation||'',experience:j.experience||'',apply:j.applyLink||'',lastDate:j.lastDate||''}));
+ status.textContent=jobs.length?jobs.length+' vacancy/vacancies loaded from CAREERPOINT24 Admin.':'No published vacancies yet. New jobs will appear here after publishing from Admin.';
  render();
 }
 async function loadJobs(){
- try{const response=await fetch(SHEET_URL,{cache:'no-store'});if(!response.ok)throw new Error('Could not access the sheet');parseSheet(await response.text())}
- catch(err){status.textContent='Could not load vacancies. Check sheet sharing (Anyone with the link – Viewer) or try again.';grid.innerHTML='<div class="empty"><strong>Vacancies are temporarily unavailable.</strong>The job sheet may not be publicly viewable yet.<br><br><button type="button" id="retryJobs">Try Again</button></div>';document.getElementById('retryJobs').addEventListener('click',loadJobs);}
+ try{
+  const response=await fetch(JOBS_API,{cache:'no-store'});
+  if(!response.ok)throw new Error('Could not access job service');
+  parseJobs(await response.json());
+ }catch(err){
+  status.textContent='Could not load vacancies. Please try again shortly.';
+  grid.innerHTML='<div class="empty"><strong>Vacancies are temporarily unavailable.</strong>Please refresh the page in a moment.<br><br><button type="button" id="retryJobs">Try Again</button></div>';
+  document.getElementById('retryJobs').addEventListener('click',loadJobs);
+ }
 }
 document.getElementById('searchBtn').addEventListener('click',()=>{render();document.getElementById('jobs').scrollIntoView({behavior:'smooth'})});
 search.addEventListener('input',render);search.addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('searchBtn').click()});
