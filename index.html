@@ -27,6 +27,8 @@ header{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0
 <script>
 document.getElementById('year').textContent=new Date().getFullYear();
 const JOBS_API='https://careerpoint24.floot.app/_api/public/jobs';
+const SHEET_ID='1KrxurTkxkeu9-uOVjxW47keJ40xc1E6bdnvd37X8zjE';
+const SHEET_URL='https://docs.google.com/spreadsheets/d/'+SHEET_ID+'/gviz/tq?tqx=out:json&headers=1&sheet=Sheet1';
 const grid=document.getElementById('jobGrid'),status=document.getElementById('loadStatus'),search=document.getElementById('searchInput');
 let jobs=[],activeFilter='all';
 function clean(v){return String(v??'').trim()}
@@ -49,19 +51,29 @@ function render(){
 }
 function escapeHtml(s){return clean(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function escapeAttr(s){return escapeHtml(s)}
-function parseJobs(data){
- if(!data||!Array.isArray(data.jobs))throw new Error('Invalid jobs response');
- jobs=data.jobs.map(j=>({id:j.jobId||'',company:j.companyName||'',position:j.jobPosition||'',qualification:j.qualification||'',salary:j.salary||'',location:j.jobLocation||'',experience:j.experience||'',apply:j.applyLink||'',lastDate:j.lastDate||''}));
- status.textContent=jobs.length?jobs.length+' vacancy/vacancies loaded from CAREERPOINT24 Admin.':'No published vacancies yet. New jobs will appear here after publishing from Admin.';
- render();
+function parseSheet(raw){
+ const start=raw.indexOf('{'),end=raw.lastIndexOf('}');
+ if(start<0||end<start)throw new Error('Invalid sheet response');
+ const data=JSON.parse(raw.slice(start,end+1)),table=data.table;
+ const cols=table.cols.map(c=>clean(c.label||c.id).toLowerCase().replace(/[^a-z0-9]/g,''));
+ const ix=name=>cols.indexOf(name.toLowerCase().replace(/[^a-z0-9]/g,''));
+ const cell=(row,name)=>{const i=ix(name),v=i<0?null:row.c[i];return v?(v.f??v.v??''):''};
+ return table.rows.map(r=>({id:cell(r,'Job ID'),company:cell(r,'Company Name'),position:cell(r,'Job Position'),qualification:cell(r,'Qualification'),salary:cell(r,'Salary'),location:cell(r,'Job Location'),experience:cell(r,'Experience'),apply:cell(r,'Apply Link'),lastDate:cell(r,'Last Date')})).filter(j=>j.company||j.position);
 }
 async function loadJobs(){
- try{
-  const response=await fetch(JOBS_API,{cache:'no-store'});
-  if(!response.ok)throw new Error('Could not access job service');
-  parseJobs(await response.json());
- }catch(err){
-  status.textContent='Could not load vacancies. Please try again shortly.';
+ const results=await Promise.allSettled([
+  fetch(JOBS_API,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Admin API unavailable');return r.json()}).then(d=>(d.jobs||[]).map(j=>({id:j.jobId||'',company:j.companyName||'',position:j.jobPosition||'',qualification:j.qualification||'',salary:j.salary||'',location:j.jobLocation||'',experience:j.experience||'',apply:j.applyLink||'',lastDate:j.lastDate||''}))),
+  fetch(SHEET_URL,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error('Legacy sheet unavailable');return r.text()}).then(parseSheet)
+ ]);
+ const admin=results[0].status==='fulfilled'?results[0].value:[];
+ const legacy=results[1].status==='fulfilled'?results[1].value:[];
+ const seen=new Set(admin.map(j=>String(j.id).toLowerCase()).filter(Boolean));
+ jobs=[...admin,...legacy.filter(j=>!j.id||!seen.has(String(j.id).toLowerCase()))];
+ if(admin.length||legacy.length){
+  status.textContent=jobs.length+' vacancy/vacancies loaded. New and updated jobs come from CAREERPOINT24 Admin.';
+  render();
+ }else{
+  status.textContent='Could not load vacancies. Check the job service or Sheet sharing, then retry.';
   grid.innerHTML='<div class="empty"><strong>Vacancies are temporarily unavailable.</strong>Please refresh the page in a moment.<br><br><button type="button" id="retryJobs">Try Again</button></div>';
   document.getElementById('retryJobs').addEventListener('click',loadJobs);
  }
